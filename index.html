@@ -733,7 +733,7 @@ function stepIdx(){return STEPS.findIndex(s=>s.id===S.step)}
 function header(){const i=stepIdx();
  $('#hdr').innerHTML=`<div class="brand">${ICON.mark}<span>${esc(S.step==='home'?'':S.settings.title.split(':')[0])}</span></div>
  <div class="prog">${S.step==='home'?'':STEPS.map((s,k)=>`${k?'<span class="arr">←</span>':''}<button data-act="go" data-s="${s.id}" class="${k===i?'cur':k<i?'done':''}"><span class="n">${k+1}</span>${s.l}</button>`).join('')}</div>
- <button class="gear fzBtn" data-fz="1" title="حجم الخط" aria-label="تغيير حجم الخط">أ<small>+</small></button>
+ <button class="gear fzBtn" data-fzbtn="1" title="حجم الخط" aria-label="تغيير حجم الخط">أ<small>+</small></button>
  <button class="gear" data-act="settings" title="إعدادات المعلمة" aria-label="إعدادات المعلمة">⚙</button>`}
 function nav(){const n=$('#nav');
  if(S.step==='home'){n.innerHTML='';n.style.display='none';return}n.style.display='';if((S.step==='challenge'&&G&&G.phase!=='setup'&&G.phase!=='end')){n.innerHTML=`<button class="btn ghost sm" data-act="fs">⛶ ملء الشاشة</button>${S.step!=='home'?'<button class="btn ghost sm" data-act="quit">إنهاء التحدي</button>':''}`;return}
@@ -1221,7 +1221,7 @@ p,li,td{line-height:1.8}
 function get(){try{return localStorage.getItem(K)||'1'}catch(e){return '1'}}
 function set(v){document.documentElement.setAttribute('data-fz',v);try{localStorage.setItem(K,v)}catch(e){}}
 set(get());
-document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fz]');if(!b)return;e.preventDefault();e.stopPropagation();
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-fzbtn]');if(!b)return;e.preventDefault();e.stopPropagation();
  var c=get(),n=L[(L.indexOf(c)+1)%L.length];set(n);
  var t=document.createElement('div');t.className='toast';t.textContent='حجم الخط: '+N[n];document.body.appendChild(t);setTimeout(function(){t.remove()},1400);},true);
 })();
